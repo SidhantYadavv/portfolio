@@ -1,9 +1,13 @@
+import type { WaveId } from "@/lib/waves";
+
 export type Channel = 1 | 2 | 3 | 4;
 
 export type Project = {
   title: string;
   /** Oscilloscope channel — sets the project's accent colour */
   channel: Channel;
+  /** What the hero scope shows when this project's channel button is pressed */
+  signal: { name: string; wave: WaveId; label: string; line: string };
   /** One sentence: what it is */
   overview: string;
   /** What I built — specific pieces of the work */
@@ -20,32 +24,34 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Clawd Video Platform",
+    title: "Voice-Controlled ML Robot Arm",
     channel: 1,
-    role: "Software engineer · Modiva Studios · Jan–Apr 2026",
+    signal: {
+      name: "Robot Arm",
+      wave: "servo",
+      label: "Servo pulses",
+      line: "A voice-controlled arm I'm teaching to grasp from its own attempts.",
+    },
     overview:
-      "Full-stack AI video generation platform (clawdvideo.com) for Modiva Studios in the Google Accelerator.",
+      "A 6-DOF robot arm designed to take spoken commands and teach itself to grasp from its own attempts.",
     built: [
-      "Built with React, Vite, and Node.js/Express, integrating Google's Veo models through a custom REST API and server-side agent pipeline for prompt-to-video synthesis.",
-      "An integrated agent chat interface — Next.js and TypeScript with a bottom-anchored composer, live response panel, and API routes for real-time orchestration alongside the video workflow.",
-      "Clerk authentication, cinematic responsive layouts, and glass morphism UI with micro-animations.",
+      "Built the arm with servo control in Arduino C++; a Python control layer is in development.",
+      "A custom CNN, designed and trained from scratch in PyTorch on images the arm captures and labels through its own grasp attempts.",
+      "An OpenCV vision system that detects colored blocks from an overhead camera and maps pixels to real-world coordinates with ArUco marker calibration.",
+      "Voice control (\"Hey Claw\") using Whisper speech recognition and an LLM that turns spoken commands into structured pick-and-place actions.",
     ],
-    highlight: "Built for a Google Accelerator startup",
-    tags: [
-      "React",
-      "Vite",
-      "Node.js",
-      "Express",
-      "Next.js",
-      "TypeScript",
-      "Tailwind",
-      "Clerk",
-    ],
-    href: "https://clawdvideo.com",
+    highlight: "Arm built, learning and voice in progress",
+    tags: ["Python", "PyTorch", "OpenCV", "Whisper", "LLM", "Arduino", "C++"],
   },
   {
     title: "Almagest: Citation-Grounded RAG for Research Papers",
     channel: 2,
+    signal: {
+      name: "Almagest",
+      wave: "stream",
+      label: "Token stream",
+      line: "Cited answers over research papers, with each source passage highlighted.",
+    },
     overview:
       "Full-stack RAG app that streams cited answers over research papers via SSE; each citation opens the source PDF with the exact passage highlighted via PDF.js.",
     built: [
@@ -69,8 +75,48 @@ export const projects: Project[] = [
     video: "/videos/rag-chatbot.mp4",
   },
   {
-    title: "Financial News ETL & Dashboard",
+    title: "Clawd Video Platform",
     channel: 3,
+    signal: {
+      name: "Clawd Video",
+      wave: "video",
+      label: "Video scanline",
+      line: "An AI video platform for a startup in the Google Accelerator.",
+    },
+    role: "Software engineer · Modiva Studios · Jan–Apr 2026",
+    overview:
+      "Full-stack AI video generation platform (clawdvideo.com) for Modiva Studios in the Google Accelerator.",
+    built: [
+      "A production-grade web app built from scratch with React, Vite, and Node.js/Express, generating video with Google's Veo models.",
+      "An agentic Gemini workflow for Veo with intent routing, clarifying questions, web research, and self-correction.",
+      "A Stripe-metered SaaS backend on Cloud Run and Cloud SQL, built collaboratively, with subscription tiers and webhook sync.",
+      "Clerk authentication and a responsive, mobile-first UI with custom animations.",
+    ],
+    highlight: "Built for a Google Accelerator startup",
+    tags: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "Gemini",
+      "Google Veo",
+      "Stripe",
+      "Cloud Run",
+      "Cloud SQL",
+      "Tailwind",
+      "Clerk",
+    ],
+    href: "https://clawdvideo.com",
+  },
+  {
+    title: "Financial News ETL & Dashboard",
+    channel: 4,
+    signal: {
+      name: "Financial News ETL",
+      wave: "market",
+      label: "Market feed",
+      line: "Daily financial headlines, scored for sentiment on a dashboard.",
+    },
     overview:
       "Production-grade ETL pipeline that extracts daily financial news via REST APIs and loads structured records into a relational database.",
     built: [
@@ -82,17 +128,5 @@ export const projects: Project[] = [
     tags: ["Python", "Prefect", "Pandas", "SQLAlchemy", "Docker", "Next.js"],
     href: "https://github.com/SidhantYadavv/financial-etl-pipeline",
     video: "/videos/financial-etl.mov",
-  },
-  {
-    title: "Embedded Traffic Control System",
-    channel: 4,
-    overview:
-      "Real-time traffic intersection controller in C++ using finite state machines and deterministic timing algorithms.",
-    built: [
-      "Custom hardware prototypes with transistors, ICs, and breadboards bridge microcontroller firmware to electromechanical systems.",
-      "PWM, digital/analog I/O, and low-level logic process sensor telemetry and drive sequential outputs.",
-    ],
-    highlight: "Hardware–software co-design",
-    tags: ["C++", "FSM", "Embedded", "PWM", "Hardware"],
   },
 ];

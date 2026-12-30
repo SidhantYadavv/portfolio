@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
+import { waves, type WaveId } from "@/lib/waves";
 
 type ScopeTraceProps = {
   /** Full cycles across the 10 horizontal divisions */
@@ -8,6 +9,8 @@ type ScopeTraceProps = {
   /** Peak amplitude in vertical divisions (screen is ±4) */
   amplitude: number;
   heartbeat: boolean;
+  /** Which signal is on screen; changes cross-fade */
+  wave: WaveId;
   /** Element the trace must stay below; the 0V line centres in the space under it */
   clearOf?: RefObject<HTMLElement | null>;
 };
@@ -33,16 +36,17 @@ export function ScopeTrace({
   cycles,
   amplitude,
   heartbeat,
+  wave,
   clearOf,
 }: ScopeTraceProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const params = useRef({ cycles, amplitude, heartbeat });
+  const params = useRef({ cycles, amplitude, heartbeat, wave });
   const drawRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    params.current = { cycles, amplitude, heartbeat };
+    params.current = { cycles, amplitude, heartbeat, wave };
     drawRef.current?.();
-  }, [cycles, amplitude, heartbeat]);
+  }, [cycles, amplitude, heartbeat, wave]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -63,6 +67,9 @@ export function ScopeTrace({
     let phaseNudgeTarget = 0;
     let shownCycles = params.current.cycles;
     let shownAmp = params.current.amplitude;
+    let fromWave = params.current.wave;
+    let toWave = params.current.wave;
+    let mix = 1;
     let last = performance.now();
     // Where 0V sits and how many px one volt-division spans, from the free space
     let base = 0;
@@ -73,17 +80,17 @@ export function ScopeTrace({
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
+      // Layout sizes, not on-screen ones: the scope is tilted in 3D
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const dy = height / V_DIVS;
-      const blocker = clearOf?.current?.getBoundingClientRect();
+      const blocker = clearOf?.current;
       const top = blocker
-        ? Math.min(height * 0.7, Math.max(0, blocker.bottom - rect.top + 12))
+        ? Math.min(height * 0.7, Math.max(0, blocker.offsetTop + blocker.offsetHeight + 12))
         : height * 0.5;
       const free = height - top;
       base = top + free / 2;
@@ -133,9 +140,11 @@ export function ScopeTrace({
         // ~1.2 beats across the screen, scrolling like a monitor
         return ecg(u * 1.6 - t * 1.2) * 1.3 - 0.4;
       }
-      const w = u * shownCycles * Math.PI * 2 + phase + phaseNudge;
+      const x = u * shownCycles + (phase + phaseNudge) / (Math.PI * 2);
       const noise = reduceMotion ? 0 : (Math.random() - 0.5) * 0.035;
-      return shownAmp * (Math.sin(w) + 0.12 * Math.sin(2 * w + 0.6)) + noise;
+      const to = waves[toWave](x, t);
+      const v = mix < 1 ? waves[fromWave](x, t) * (1 - mix) + to * mix : to;
+      return shownAmp * v + noise;
     };
 
     const draw = (time = performance.now()) => {
@@ -178,6 +187,12 @@ export function ScopeTrace({
       shownAmp += (p.amplitude - shownAmp) * k;
       phaseNudge += (phaseNudgeTarget - phaseNudge) * (1 - Math.exp(-dt * 4));
       phase += dt * 0.6;
+      if (p.wave !== toWave) {
+        fromWave = toWave;
+        toWave = p.wave;
+        mix = 0;
+      }
+      mix = Math.min(1, mix + dt * 3.5);
       draw(time);
       raf = requestAnimationFrame(frame);
     };
@@ -197,6 +212,7 @@ export function ScopeTrace({
       if (reduceMotion) {
         shownCycles = params.current.cycles;
         shownAmp = params.current.amplitude;
+        toWave = params.current.wave;
         draw();
       }
     };

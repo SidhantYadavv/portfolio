@@ -97,9 +97,13 @@ export function ScopeKnob({ label, steps, value, onChange }: ScopeKnobProps) {
         aria-valuetext={steps[value]}
         onPointerDown={onPointerDown}
         onKeyDown={onKeyDown}
-        className="relative size-11 shrink-0 sm:[@media(min-height:760px)]:size-14 cursor-grab touch-none select-none rounded-full active:cursor-grabbing"
+        className="scope-knob relative size-11 shrink-0 sm:[@media(min-height:760px)]:size-14 cursor-grab touch-none select-none rounded-full active:cursor-grabbing"
       >
-        <svg viewBox="0 0 56 56" className="size-full" aria-hidden>
+        <span aria-hidden className="scope-knob-side" />
+        <span aria-hidden className="scope-knob-side" />
+        <span aria-hidden className="scope-knob-side" />
+        <span aria-hidden className="scope-knob-side" />
+        <svg viewBox="0 0 56 56" className="absolute inset-0 size-full" aria-hidden>
           {steps.map((_, i) => {
             const a =
               ((-SWEEP / 2 + (i / max) * SWEEP - 90) * Math.PI) / 180;
@@ -118,19 +122,12 @@ export function ScopeKnob({ label, steps, value, onChange }: ScopeKnobProps) {
             );
           })}
           <circle cx="28" cy="28" r="21" fill="#0e1211" />
-          <circle
-            cx="28"
-            cy="28"
-            r="17"
-            fill="#3a4240"
-            stroke="#4c5552"
-            strokeWidth="1"
-          />
         </svg>
+        <span aria-hidden className="scope-knob-cap" />
         <span
           aria-hidden
-          className="absolute inset-0 transition-transform duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
-          style={{ transform: `rotate(${angle}deg)` }}
+          className="scope-knob-pointer absolute inset-0 transition-transform duration-200 ease-[var(--ease-out)] motion-reduce:transition-none"
+          style={{ transform: `translateZ(17px) rotate(${angle}deg)` }}
         >
           <span className="absolute top-[20%] left-1/2 h-[21%] w-[3px] -translate-x-1/2 rounded-full bg-ch1" />
         </span>

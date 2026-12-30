@@ -16,7 +16,7 @@ export function Projects() {
           Selected work
         </h2>
         <p className="mt-5 text-lg text-ink-2">
-          Four builds across web, data, AI and hardware: what each one is,
+          Four builds across robotics, AI, web and data: what each one is,
           what I built, and what came out of it.
         </p>
       </div>

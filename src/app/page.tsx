@@ -10,7 +10,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
         <div className="relative">
           <ScrollTrace />

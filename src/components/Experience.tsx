@@ -1,3 +1,4 @@
+import { SignalChart } from "@/components/SignalChart";
 import { experience } from "@/data/experience";
 
 export function Experience() {
@@ -17,12 +18,15 @@ export function Experience() {
         <p className="mt-5 text-lg text-ink-2">Where I&rsquo;ve worked so far.</p>
       </div>
 
+      <SignalChart jobs={experience} />
+
       {/* A timeline: one trace runs down the left, each role is a marker on it */}
       <ol className="relative border-l border-ch1/40 pl-6 sm:pl-10 lg:ml-[13rem] lg:pl-12">
         {experience.map((job, i) => (
           <li
             key={`${job.company}-${i}`}
-            className="relative pb-14 last:pb-0 sm:pb-16"
+            id={`role-${i}`}
+            className="relative scroll-mt-24 pb-14 last:pb-0 sm:pb-16"
           >
             <span
               aria-hidden

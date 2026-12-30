@@ -192,3 +192,215 @@ html {
     animation: none;
   }
 }
+
+/* Hero: project details appearing on the scope screen */
+@media (prefers-reduced-motion: no-preference) {
+  .signal-in {
+    animation: signal-in 0.35s var(--ease-out);
+  }
+}
+
+@keyframes signal-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* The hero scope as a solid object (tilted and shaded by ScopeBody.tsx) */
+.scope-panel,
+.scope-bezel,
+.scope-controls,
+.scope-controls :is(div, ul, li) {
+  transform-style: preserve-3d;
+}
+
+.scope-panel {
+  --recess: 34px;
+  position: relative;
+  /* Head-on until the script takes over */
+  transform: perspective(2400px);
+  will-change: transform;
+}
+
+/* Only the screen and controls take clicks, never the empty planes around them */
+.scope-panel,
+.scope-bezel,
+.scope-wall {
+  pointer-events: none;
+}
+
+.scope-screen,
+.scope-controls {
+  pointer-events: auto;
+}
+
+.scope-bezel {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+  border: 10px solid var(--panel-2);
+  border-top-color: #2a302f;
+  border-radius: 14px 14px 0 0;
+}
+
+.scope-screen {
+  transform: translateZ(calc(var(--recess) * -1));
+}
+
+.scope-wall {
+  position: absolute;
+  background: #070a0a;
+}
+
+.scope-wall-top,
+.scope-wall-bottom {
+  inset-inline: 0;
+  height: var(--recess);
+}
+
+.scope-wall-left,
+.scope-wall-right {
+  inset-block: 0;
+  width: var(--recess);
+}
+
+.scope-wall-top {
+  top: 0;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+
+/* The lower and side walls catch light from the trace */
+.scope-wall-bottom {
+  bottom: 0;
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  background: linear-gradient(#4a4222, #343b39);
+}
+
+.scope-wall-left {
+  left: 0;
+  transform-origin: left;
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg, #1a1f1e, #25230f);
+}
+
+.scope-wall-right {
+  right: 0;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+  background: linear-gradient(270deg, #2c3331, #37331a);
+}
+
+/* Reflection on the glass; slides as the scope turns */
+.scope-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent calc(var(--glare, 50%) - 22%),
+    rgb(219 230 226 / 0.045) calc(var(--glare, 50%) - 21.8%),
+    rgb(219 230 226 / 0.015) calc(var(--glare, 50%) - 4%),
+    transparent calc(var(--glare, 50%) - 3.8%),
+    transparent calc(var(--glare, 50%) + 1%),
+    rgb(219 230 226 / 0.03) calc(var(--glare, 50%) + 1.2%),
+    transparent calc(var(--glare, 50%) + 6%)
+  );
+}
+
+.scope-controls {
+  margin-top: -1px;
+  border-radius: 0 0 14px 14px;
+  background: var(--panel-2);
+}
+
+.scope-shadow {
+  position: absolute;
+  inset: auto 2% -44px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.75);
+  filter: blur(26px);
+}
+
+/* Keys stand proud of the panel and travel when pressed */
+.scope-key {
+  --side: #0d1010;
+  transform: translateZ(7px);
+  box-shadow:
+    0 4px 0 var(--side),
+    0 8px 10px -2px rgb(0 0 0 / 0.55);
+  transition-property: color, background-color, border-color, transform, box-shadow;
+  transition-duration: 0.12s;
+}
+
+.scope-key-lit {
+  --side: #8a6c12;
+}
+
+.scope-key:active,
+.scope-key-down {
+  transform: translate3d(0, 3px, 2px);
+  box-shadow:
+    0 1px 0 var(--side),
+    0 2px 4px rgb(0 0 0 / 0.5);
+}
+
+.scope-key-down {
+  box-shadow:
+    0 1px 0 var(--side),
+    inset 0 0 10px rgb(242 194 48 / 0.14);
+}
+
+/* Knob: a stack of discs reads as a solid cylinder at any angle */
+.scope-knob {
+  transform-style: preserve-3d;
+}
+
+.scope-knob-side,
+.scope-knob-cap {
+  position: absolute;
+  inset: 19%;
+  border-radius: 50%;
+}
+
+.scope-knob-side {
+  background: #161b1a;
+  box-shadow: inset 0 0 0 1.5px #2b3230;
+}
+
+.scope-knob-side:nth-of-type(1) {
+  box-shadow: 0 8px 10px 2px rgb(0 0 0 / 0.6);
+}
+
+.scope-knob-side:nth-of-type(2) {
+  transform: translateZ(5px);
+}
+
+.scope-knob-side:nth-of-type(3) {
+  transform: translateZ(9px);
+}
+
+.scope-knob-side:nth-of-type(4) {
+  transform: translateZ(13px);
+}
+
+.scope-knob-cap {
+  transform: translateZ(16px);
+  border: 1px solid #5a6461;
+  background: linear-gradient(145deg, #4b5552, #2c3331);
+}
+
+@media (max-width: 639px) {
+  .scope-panel {
+    --recess: 20px;
+  }
+
+  .scope-bezel {
+    border-width: 5px;
+  }
+}

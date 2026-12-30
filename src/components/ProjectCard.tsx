@@ -1,5 +1,5 @@
-import { FsmDiagram } from "@/components/FsmDiagram";
 import { ProjectVideo } from "@/components/ProjectVideo";
+import { RobotArm } from "@/components/RobotArm";
 import type { Project } from "@/data/projects";
 import { accent } from "@/lib/channels";
 
@@ -75,11 +75,7 @@ function Media({ project }: { project: Project }) {
     );
   }
 
-  return (
-    <div className="flex aspect-video items-center px-4 sm:px-10">
-      <FsmDiagram />
-    </div>
-  );
+  return <RobotArm />;
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
@@ -117,7 +113,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
       <h3
         id={headingId}
-        className="mt-4 max-w-4xl font-display text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.92] font-extrabold tracking-[-0.005em] uppercase"
+        className="mt-4 max-w-4xl scroll-mt-28 font-display text-[clamp(2.5rem,7vw,4.75rem)] leading-[0.92] font-extrabold tracking-[-0.005em] uppercase"
       >
         {project.title}
       </h3>
@@ -139,7 +135,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     ? "Demo recording"
                     : project.href
                       ? "Live product"
-                      : "State diagram"}
+                      : "Simulation"}
                 </span>
                 <span aria-hidden className={`h-0.5 w-8 rounded-full ${ch.bg}`} />
               </div>
